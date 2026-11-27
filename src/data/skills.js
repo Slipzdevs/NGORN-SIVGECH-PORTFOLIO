@@ -1,4 +1,3 @@
-// status: "Academic Experience" | "Familiar" | "Currently Learning" | "Project Experience" | "Experience"
 export const skills = [
   {
     category: "Programming",
@@ -15,14 +14,12 @@ export const skills = [
     items: [
       { name: "HTML", status: "Academic Experience" },
       { name: "CSS", status: "Academic Experience" },
-      { name: "JavaScript", status: "Academic Experience" },
       { name: "React", status: "Academic Experience" },
     ],
   },
   {
     category: "Backend",
     items: [
-      { name: "C#", status: "Academic Experience" },
       { name: ".NET", status: "Currently Learning" },
       { name: "Node.js", status: "Currently Learning" },
     ],
@@ -31,16 +28,15 @@ export const skills = [
     category: "Database",
     items: [
       { name: "MySQL", status: "Academic Experience" },
-      { name: "SQL", status: "Academic Experience" },
       { name: "Supabase", status: "Currently Learning" },
     ],
   },
   {
     category: "Tools",
     items: [
-      { name: "Git", status: "Experience" },
-      { name: "GitHub", status: "Experience" },
-      { name: "Visual Studio Code", status: "Experience" },
+      { name: "Git", status: "Academic Experience" },
+      { name: "GitHub", status: "Academic Experience" },
+      { name: "Visual Studio Code", status: "Daily Use" },
     ],
   },
 ];

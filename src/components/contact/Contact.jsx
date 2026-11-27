@@ -49,7 +49,8 @@ export default function Contact() {
     setErrors(errs);
     if (Object.keys(errs).length) return;
     const body = `${values.message}\n\n— ${values.name} (${values.email})`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Message from ${values.name}`)}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Message from ${values.name}`)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
     setSent(true);
   };
 
