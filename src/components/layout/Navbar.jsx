@@ -5,7 +5,7 @@ import useScrollSpy from "../../hooks/useScrollSpy";
 import GithubIcon from "./GithubIcon";
 
 const ids = site.nav.map((n) => n.id);
-const iconBtn = "grid h-11 w-11 place-items-center rounded-lg text-muted transition-colors hover:text-fg";
+const iconBtn = "grid h-11 w-11 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:text-fg";
 
 export default function Navbar({ dark, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
@@ -29,8 +29,8 @@ export default function Navbar({ dark, toggleTheme }) {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${scrolled || open ? "border-line bg-bg/80 backdrop-blur-md" : "border-transparent"}`}>
-      <nav aria-label="Primary" className={`mx-auto flex max-w-6xl items-center justify-between px-5 transition-all duration-300 md:px-8 ${scrolled ? "h-14" : "h-16"}`}>
-        <a href="#top" className="font-mono text-lg font-bold tracking-tight">NGORN SIVGECH<span className="text-accent">.</span></a>
+      <nav aria-label="Primary" className={`mx-auto flex max-w-6xl items-center justify-between px-5 max-[320px]:px-3 transition-all duration-300 md:px-8 ${scrolled ? "h-14" : "h-16"}`}>
+        <a href="#top" className="whitespace-nowrap font-mono text-lg font-bold tracking-tight max-[320px]:text-sm">NGORN SIVGECH<span className="text-accent">.</span></a>
         <ul className="hidden items-center gap-1 md:flex">
           {site.nav.map((n) => (
             <li key={n.id}>
@@ -47,7 +47,7 @@ export default function Navbar({ dark, toggleTheme }) {
           <button onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className={iconBtn}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <a href={site.cv} download className="btn btn-primary ml-2 hidden !min-h-9 md:inline-flex"><Download size={15} />CV</a>
+          <a href={site.cv} download className="btn btn-primary ml-2 !hidden !min-h-9 md:!inline-flex"><Download size={15} />CV</a>
           <button ref={menuBtn} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"} className={`${iconBtn} md:hidden`}>
             {open ? <X size={20} /> : <Menu size={20} />}

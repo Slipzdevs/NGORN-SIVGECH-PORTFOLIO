@@ -18,7 +18,8 @@ function Field({ k, label, type = "text", area, value, error, onChange }) {
   return (
     <div>
       <label htmlFor={`c-${k}`} className="text-sm font-medium">{label}</label>
-      <Tag id={`c-${k}`} type={area ? undefined : type} rows={area ? 5 : undefined} value={value} onChange={onChange}
+      <Tag id={`c-${k}`} name={k} type={area ? undefined : type} rows={area ? 5 : undefined} value={value} onChange={onChange}
+        autoComplete={k === "name" || k === "email" ? k : undefined} required
         aria-invalid={Boolean(error)} aria-describedby={error ? `c-${k}-err` : undefined} className={fieldCls} />
       {error && <p id={`c-${k}-err`} role="alert" className="mt-1 text-sm text-red-500">{error}</p>}
     </div>
@@ -29,7 +30,18 @@ export default function Contact() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
-  const bind = (k) => ({ k, value: values[k], error: errors[k], onChange: (e) => setValues((v) => ({ ...v, [k]: e.target.value })) });
+  const bind = (k) => ({
+    k,
+    value: values[k],
+    error: errors[k],
+    onChange: (e) => {
+      const nextValues = { ...values, [k]: e.target.value };
+      setValues(nextValues);
+      setErrors((current) =>
+        Object.keys(current).length ? validate(nextValues) : current,
+      );
+    },
+  });
 
   const submit = (e) => {
     e.preventDefault();

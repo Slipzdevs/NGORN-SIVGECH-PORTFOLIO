@@ -10,7 +10,7 @@ export default function Footer() {
         <div>
           <p className="font-mono text-2xl font-bold">NGORN SIVGECH<span className="text-accent">.</span></p>
           <p className="mt-2 text-sm text-muted">Computer Science Student · Software Development</p>
-          <p className="mt-6 text-xs text-muted">© 2026 {site.name}</p>
+          <p className="mt-6 text-xs text-muted">© {new Date().getFullYear()} {site.name}</p>
         </div>
         <ul className="flex flex-wrap gap-x-6">
           <li><a className={link} href={site.github} target="_blank" rel="noreferrer"><GithubIcon size={16} />GitHub</a></li>

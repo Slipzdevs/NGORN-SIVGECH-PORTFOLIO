@@ -30,16 +30,6 @@ export default function About() {
           {profile.bio}
         </p>
       </div>
-      <dl className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-        {profile.modules.map((m) => (
-          <div key={m.label} className="bg-bg p-5">
-            <dt className="font-mono text-xs uppercase tracking-widest text-muted">
-              {m.label}
-            </dt>
-            <dd className="mt-2 font-medium">{m.value}</dd>
-          </div>
-        ))}
-      </dl>
     </Section>
   );
 }

@@ -3,19 +3,13 @@ export const profile = {
   role: "Year 3 Computer Science Student",
   school: "Royal University of Phnom Penh",
   intro:
-    "I am a Year 3 Computer Science student developing practical skills in software development, web technologies, databases, and backend development through academic and personal projects.",
+    "I’m focused on full stack web development and building a solid foundation through coursework and hands-on practice.",
   statement: "Learning by building.",
-  bio: "I study Computer Science at the Royal University of Phnom Penh and I'm heading toward software, web, and backend development. I learn by writing code, running it, breaking it, and fixing it, and I'm building a foundation I can grow on for years.",
-  modules: [
-    { label: "Education", value: "Royal University of Phnom Penh" },
-    { label: "Focus", value: "Software Development" },
-    { label: "Current stage", value: "Year 3 Computer Science" },
-    { label: "Learning approach", value: "Build → Test → Debug → Improve" },
-  ],
+  bio: "I’m interested in how web interfaces, application logic, and data work together. Coursework and hands-on practice are helping me strengthen my Computer Science foundations and grow as a developer.",
   terminal: {
     name: "Ngorn Sivgech",
     role: "Computer Science Student",
-    focus: ["C#", ".NET", "Backend"],
+    focus: ["Software Development"],
     status: "learning + building",
   },
 };

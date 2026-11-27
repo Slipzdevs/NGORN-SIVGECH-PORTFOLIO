@@ -19,7 +19,7 @@ export default function Education() {
               {e.title}
             </h3>
             <p className="mt-1 text-muted">{e.place}</p>
-            <p className="mt-1 text-sm text-muted">{e.note}</p>
+            {e.note && <p className="mt-1 text-sm text-muted">{e.note}</p>}
           </li>
         ))}
       </ol>
